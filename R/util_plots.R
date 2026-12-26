@@ -26,8 +26,8 @@ graficar_curvas_oc <- function(plan_c, plan_b, aql, rql, alpha, beta_r) {
     geom_vline(xintercept = rql, linetype = "dotted", color = "#c51b7d", linewidth = 0.8) +
     geom_hline(yintercept = 1 - alpha, linetype = "dashed", color = "gray50", linewidth = 0.6) +
     geom_hline(yintercept = beta_r, linetype = "dashed", color = "gray50", linewidth = 0.6) +
-    annotate("text", x = aql, y = 0.05, label = "AQL", color = "#1b7837", hjust = -0.2, fontface = "bold") +
-    annotate("text", x = rql, y = 0.05, label = "RQL", color = "#c51b7d", hjust = -0.2, fontface = "bold") +
+    annotate("text", size = 3, x = aql, y = 0.05, label = "AQL", color = "#1b7837", hjust = -0.2, fontface = "bold") +
+    annotate("text", size = 3, x = rql, y = 0.05, label = "RQL", color = "#c51b7d", hjust = -0.2, fontface = "bold") +
     scale_x_continuous(labels = percent_format(accuracy = 0.5)) +
     scale_y_continuous(labels = percent_format(accuracy = 1), limits = c(0, 1)) +
     scale_color_manual(values = c("#2c3e50", "#18bc9c")) +
@@ -39,7 +39,7 @@ graficar_curvas_oc <- function(plan_c, plan_b, aql, rql, alpha, beta_r) {
       color = NULL,
       linetype = NULL
     ) +
-    theme_minimal(base_size = 13) +
+    theme_minimal(base_size = 10) +
     theme(legend.position = "top")
 }
 
@@ -68,7 +68,7 @@ graficar_prior_beta <- function(a, b, aql, rql) {
     geom_area(alpha = 0.75) +
     geom_line(color = "#2c3e50", linewidth = 0.8) +
     geom_vline(xintercept = media_p, linetype = "dashed", color = "#2c3e50", linewidth = 0.9) +
-    annotate(
+    annotate(size = 3,
       "text",
       x = media_p,
       y = max(df_prior$densidad) * 0.92,
@@ -86,6 +86,6 @@ graficar_prior_beta <- function(a, b, aql, rql) {
       y = "Densidad de probabilidad",
       fill = NULL
     ) +
-    theme_minimal(base_size = 13) +
+    theme_minimal(base_size = 10) +
     theme(legend.position = "top")
 }
