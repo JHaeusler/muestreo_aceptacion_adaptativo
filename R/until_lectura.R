@@ -85,7 +85,7 @@ leer_tabular_registros <- function(ruta, ext, hoja = 1) {
   # Detección automática de separador para CSV/TXT
   primera_linea <- readLines(ruta, n = 1, warn = FALSE)
   sep <- if (grepl(";", primera_linea)) ";" else if (grepl("\t", primera_linea)) "\t" else ","
-  df <- untils::read.table(ruta, header = TRUE, sep = sep, stringsAsFactors = FALSE, check.names = FALSE)
+  df <- utils::read.table(ruta, header = TRUE, sep = sep, stringsAsFactors = FALSE, check.names = FALSE)
   list(tipo = "tabular", df = df)
 }
 
