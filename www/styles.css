@@ -1,0 +1,47 @@
+/* www/styles.css */
+
+/* Texto base más compacto (~10.5 pt en lugar de 12 pt) */
+body {
+  font-size: 0.85rem;
+}
+
+/* Barra superior y encabezados */
+.navbar-brand {
+  font-size: 1.05rem !important;
+}
+
+.card-header {
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem !important;
+}
+
+/* KPIs (value_box): reducción de ~10 pt respecto al tamaño por defecto */
+.bslib-value-box .value-box-value {
+  font-size: 1.45rem !important;  /* ~17-18 pt (antes ~28-30 pt) */
+  line-height: 1.2;
+}
+
+.bslib-value-box .value-box-title {
+  font-size: 0.8rem !important;
+}
+
+.bslib-value-box .value-box-showcase {
+  font-size: 1.8rem !important;   /* Icono proporcional al nuevo tamaño */
+}
+
+/* Panel lateral (controles más compactos) */
+.bslib-sidebar-layout .sidebar h5 {
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+
+.bslib-sidebar-layout .sidebar label,
+.bslib-sidebar-layout .sidebar .radio label {
+  font-size: 0.82rem;
+}
+
+/* Tablas */
+table.table {
+  font-size: 0.82rem;
+}
