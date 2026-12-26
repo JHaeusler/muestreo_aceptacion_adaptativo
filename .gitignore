@@ -53,3 +53,7 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Credenciales y archivos de despliegue de shinyapps.io
+rsconnect/
+.Renviron
