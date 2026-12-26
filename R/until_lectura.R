@@ -1,4 +1,4 @@
-# R/utils_lectura.R
+# R/untils_lectura.R
 # Lectura de registros históricos de calidad desde Excel, CSV/TXT y PDF (texto y OCR)
 
 # 1. Extraer proporciones p_hat desde texto crudo (PDF digital u OCR)
@@ -37,9 +37,9 @@ leer_pdf_registros <- function(ruta, forzar_ocr = FALSE, dpi = 220) {
   n_pag <- info$pages
   
   texto_nativo <- tryCatch(pdftools::pdf_text(ruta), error = function(e) "")
-  caracteres_utiles <- nchar(gsub("\\s+", "", paste(texto_nativo, collapse = "")))
+  caracteres_untiles <- nchar(gsub("\\s+", "", paste(texto_nativo, collapse = "")))
   
-  usar_ocr <- isTRUE(forzar_ocr) || (caracteres_utiles < 15)
+  usar_ocr <- isTRUE(forzar_ocr) || (caracteres_untiles < 15)
   
   if (!usar_ocr) {
     texto_final <- texto_nativo
@@ -85,7 +85,7 @@ leer_tabular_registros <- function(ruta, ext, hoja = 1) {
   # Detección automática de separador para CSV/TXT
   primera_linea <- readLines(ruta, n = 1, warn = FALSE)
   sep <- if (grepl(";", primera_linea)) ";" else if (grepl("\t", primera_linea)) "\t" else ","
-  df <- utils::read.table(ruta, header = TRUE, sep = sep, stringsAsFactors = FALSE, check.names = FALSE)
+  df <- untils::read.table(ruta, header = TRUE, sep = sep, stringsAsFactors = FALSE, check.names = FALSE)
   list(tipo = "tabular", df = df)
 }
 
