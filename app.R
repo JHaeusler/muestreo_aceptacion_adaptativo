@@ -6,20 +6,22 @@ library(ggplot2)
 library(scales)
 
 ui <- page_sidebar(
-  
   title = "Muestreo de Aceptación: Clásico vs. Bayesiano",
+  fillable = FALSE,
   theme = bs_theme(
     bootswatch = "flatly",
     primary = "#2c3e50",
     secondary = "#18bc9c",
     font_scale = 0.85
   ),
-  header = tags$head(
+  
+  # Cargar CSS correctamente dentro de page_sidebar
+  tags$head(
     tags$link(rel = "stylesheet", type = "text/css", href = "styles.css")
   ),
-
+  
   sidebar = sidebar(
-    width = 330,
+    width = 320,
     h5("1. Requisitos de Calidad"),
     sliderInput("aql", "AQL (Nivel de Calidad Aceptable):",
                 min = 0.005, max = 0.10, value = 0.01, step = 0.005),
@@ -91,8 +93,9 @@ ui <- page_sidebar(
         )
       ),
       card(
+        full_screen = TRUE,
         card_header("Contraste de Curvas de Operación"),
-        plotOutput("plot_oc", height = "380px")
+        plotOutput("plot_oc", height = "460px")
       ),
       card(
         card_header("Tabla Comparativa de Desempeño"),
@@ -103,8 +106,9 @@ ui <- page_sidebar(
     nav_panel(
       "Perfil del Proveedor (A Priori)",
       card(
+        full_screen = TRUE,
         card_header("Distribución Beta del Proveedor"),
-        plotOutput("plot_prior", height = "400px")
+        plotOutput("plot_prior", height = "460px")
       ),
       card(
         card_header("Resumen Probabilístico Histórico"),

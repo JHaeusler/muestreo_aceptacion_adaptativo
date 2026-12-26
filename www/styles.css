@@ -1,11 +1,9 @@
 /* www/styles.css */
 
-/* Texto base más compacto (~10.5 pt en lugar de 12 pt) */
 body {
   font-size: 0.85rem;
 }
 
-/* Barra superior y encabezados */
 .navbar-brand {
   font-size: 1.05rem !important;
 }
@@ -16,21 +14,32 @@ body {
   padding: 0.5rem 0.9rem !important;
 }
 
-/* KPIs (value_box): reducción de ~10 pt respecto al tamaño por defecto */
-.bslib-value-box .value-box-value {
-  font-size: 1.45rem !important;  /* ~17-18 pt (antes ~28-30 pt) */
-  line-height: 1.2;
+/* Bloques KPI (value_box) mucho más compactos */
+.bslib-value-box .value-box-grid {
+  padding: 0.55rem 0.85rem !important;
+  min-height: auto !important;
 }
 
 .bslib-value-box .value-box-title {
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.bslib-value-box .value-box-area .value-box-value,
+.bslib-value-box .value-box-area > p:not(.value-box-title),
+.bslib-value-box .shiny-text-output {
+  font-size: 1.15rem !important;  /* ~14 pt (ajusta entre 1.0rem y 1.3rem si prefieres) */
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 0 !important;
 }
 
 .bslib-value-box .value-box-showcase {
-  font-size: 1.8rem !important;   /* Icono proporcional al nuevo tamaño */
+  font-size: 1.35rem !important;
+  max-width: 54px !important;
 }
 
-/* Panel lateral (controles más compactos) */
+/* Controles laterales y tablas */
 .bslib-sidebar-layout .sidebar h5 {
   font-size: 0.92rem;
   margin-bottom: 0.5rem;
@@ -41,7 +50,6 @@ body {
   font-size: 0.82rem;
 }
 
-/* Tablas */
 table.table {
   font-size: 0.82rem;
 }
