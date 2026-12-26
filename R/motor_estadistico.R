@@ -71,21 +71,36 @@ calcular_plan_bayesiano <- function(aql, rql, alpha, beta_r, a, b, n_max = 1500)
   list(encontrado = FALSE, mensaje = "No se encontró plan bayesiano en el rango n <= 1500.")
 }
 
-# 4. Asistente de conversión de entrada de proveedor a parámetros Beta(a, b)
-obtener_parametros_beta <- function(modo, a_manual, b_manual, def_hist, insp_hist, nivel_cpk) {
-  if (modo == "manual") {
-    return(list(a = a_manual, b = b_manual))
+# 4. Asistente de conversión según fuente de información (Expertos vs. Datos de inspecciones)
+obtener_parametros_beta <- function(fuente, metodo_experto, metodo_datos,
+                                    a_manual, b_manual, nivel_cpk,
+                                    def_hist, insp_hist) {
+  if (fuente == "expertos") {
+    if (metodo_experto == "manual") {
+      return(list(a = a_manual, b = b_manual, origen = "Conocimiento de expertos (parámetros directos)"))
+    }
+    if (metodo_experto == "cpk") {
+      params <- switch(
+        nivel_cpk,
+        "bajo"  = list(a = 2,   b = 48),
+        "medio" = list(a = 1.5, b = 73.5),
+        "alto"  = list(a = 1,   b = 99),
+        list(a = 1.5, b = 73.5)
+      )
+      params$origen <- "Conocimiento de expertos (nivel de confianza Cpk)"
+      return(params)
+    }
   }
-  if (modo == "historico") {
-    # Actualización conjugada partiendo de una prior débil Beta(1, 1)
-    return(list(a = 1 + def_hist, b = 1 + max(0, insp_hist - def_hist)))
+  
+  if (fuente == "datos") {
+    if (metodo_datos == "acumulado") {
+      return(list(
+        a = 1 + def_hist,
+        b = 1 + max(0, insp_hist - def_hist),
+        origen = "Datos de inspecciones (conteo acumulado)"
+      ))
+    }
   }
-  # Calibración gerencial por nivel de confianza / Cpk (Zhao et al., 2024)
-  switch(
-    nivel_cpk,
-    "bajo"  = list(a = 2,   b = 48),  # Media ~4.0% (Proveedor inestable / Cpk < 1.33)
-    "medio" = list(a = 1.5, b = 73.5),# Media ~2.0% (Proveedor estándar / 1.33 <= Cpk < 1.67)
-    "alto"  = list(a = 1,   b = 99),  # Media ~1.0% (Proveedor confiable / Cpk >= 1.67)
-    list(a = 1, b = 49)
-  )
+  
+  list(a = 1.5, b = 73.5, origen = "Por defecto")
 }
